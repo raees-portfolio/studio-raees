@@ -1,12 +1,26 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Hero } from "@/components/Hero";
+import { About } from "@/components/About";
+import { Projects } from "@/components/Projects";
+import { Testimonials } from "@/components/Testimonials";
+import { CTA } from "@/components/CTA";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
+  const [lang, setLang] = useState<"de" | "en">("de");
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen">
+      <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+      <Hero lang={lang} />
+      <About lang={lang} />
+      <Projects lang={lang} />
+      <Testimonials lang={lang} />
+      <CTA lang={lang} />
+      <Contact lang={lang} />
+      <Footer lang={lang} />
     </div>
   );
 };
