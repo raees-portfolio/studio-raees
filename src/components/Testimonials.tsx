@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 interface TestimonialsProps {
   lang: "de" | "en";
@@ -46,9 +46,9 @@ export const Testimonials = ({ lang }: TestimonialsProps) => {
   const t = content[lang];
 
   return (
-    <section id="testimonials" className="py-16 md:py-24 px-4">
+    <section id="testimonials" className="relative py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold mb-8 md:mb-12 text-center gradient-text animate-fade-in-up">
+        <h2 className="text-4xl md:text-6xl font-black mb-16 text-center gradient-text animate-fade-in-up">
           {t.title}
         </h2>
         
@@ -56,24 +56,24 @@ export const Testimonials = ({ lang }: TestimonialsProps) => {
           {t.testimonials.map((testimonial, index) => (
             <Card 
               key={index}
-              className="relative overflow-hidden transition-all duration-300 hover:shadow-elegant hover:-translate-y-1 animate-scale-in border-border/50"
-              style={{ 
-                animationDelay: `${index * 0.1}s`,
-                background: "linear-gradient(135deg, hsl(var(--card)), hsl(180 100% 98%))"
-              }}
+              className="glass-effect relative overflow-hidden transition-all duration-300 hover:shadow-cyber hover:-translate-y-2 animate-scale-in border-primary/20 hover:border-primary/50 group"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="absolute top-0 right-0 -mr-4 -mt-4 opacity-10">
-                <Star className="h-24 w-24 text-primary fill-primary rotate-12" />
+              <div className="absolute top-4 left-4 opacity-20 group-hover:opacity-30 transition-opacity">
+                <Quote className="w-12 h-12 text-primary" />
               </div>
               
-              <CardContent className="pt-6 space-y-4">
-                <p className="text-sm md:text-base text-foreground/90 leading-relaxed relative z-10">
+              <CardContent className="pt-16 space-y-4 relative z-10">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                   {testimonial.text}
                 </p>
-                <p className="text-sm font-semibold text-primary">
+                <p className="text-sm font-bold text-primary">
                   – {testimonial.author}
                 </p>
               </CardContent>
+
+              {/* Decorative gradient */}
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-neon opacity-0 group-hover:opacity-100 transition-opacity" />
             </Card>
           ))}
         </div>
